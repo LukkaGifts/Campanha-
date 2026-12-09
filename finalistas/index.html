@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lukka Awards 2026 · Finalistas</title>
+<meta name="description" content="Vote no seu projeto favorito entre os 3 finalistas do Lukka Awards 2026 e concorra a brindes Lukka.">
+<meta property="og:title" content="Lukka Awards 2026 · Vote nos finalistas">
+<meta property="og:description" content="Três projetos desenvolvidos pela Lukka para grandes marcas. Vote, siga os perfis e concorra a brindes.">
+<meta property="og:image" content="../img/globo-bradesco.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#e5e5e5; --card:#f2f1f3; --ink:#2D1A47; --deep:#100319; --body:#4a4157; --muted:#776e82;
+  --line:#cfcbd4; --lilac:#c9bcff; --purple:#5b3bb0;
+  --grad:linear-gradient(110deg,#7b4bd8,#e8456b 60%,#ff7a3d);
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.logo{line-height:0;color:var(--ink)}.logo svg{width:76px;height:auto;fill:currentColor}
+.badge{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+
+.hero{padding-block:28px 40px;display:grid;gap:20px}
+@media (min-width:900px){.hero{grid-template-columns:1.3fr 1fr;align-items:end;gap:56px;padding-block:48px 56px}}
+.eye{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+h1{margin:14px 0 0;font-size:clamp(40px,6.6vw,92px);font-weight:700;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h1 em,h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;font-size:clamp(17px,1.5vw,19px);color:var(--body);max-width:42ch}
+.cta{display:inline-block;margin-top:20px;text-decoration:none;border-radius:999px;padding:14px 26px;font-weight:600;background:var(--ink);color:#fff}
+.cta:hover{background:var(--purple)}
+
+/* Prêmios */
+.prizes{display:grid;gap:12px;padding-bottom:56px}
+@media (min-width:800px){.prizes{grid-template-columns:1fr 1fr;gap:16px}}
+.prize{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.prize.you{background:var(--ink);color:#e9e4f2}
+.prize.brand{background:var(--card);border:1px solid var(--line)}
+.prize .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.prize.you .k{color:var(--lilac)}.prize.brand .k{color:var(--purple)}
+.prize h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.prize.you h3{color:#fff}
+.prize p{margin:0;max-width:44ch}
+.prize.brand p{color:var(--body)}
+
+/* Como participar */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h2{margin:10px 0 0;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.04em;line-height:1;font-weight:700}
+.steps{list-style:none;margin:0 0 64px;padding:0;display:grid;gap:12px;counter-reset:s}
+@media (min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:16px}}
+.steps li{counter-increment:s;background:var(--card);border-radius:20px;padding:22px 22px 24px;display:grid;gap:6px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-size:13px;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums}
+.steps b{font-size:19px;letter-spacing:-.015em}
+.steps span{color:var(--body);font-size:15px}
+
+/* Finalistas */
+.status{margin-bottom:18px;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--body)}
+.status b{color:var(--ink)}
+.status.ok{background:var(--ink);border-color:var(--ink);color:#e9e4f2}
+.status.ok b{color:#fff}
+.grid{display:grid;gap:14px;padding-bottom:64px}
+@media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:2px solid transparent;border-radius:24px;padding:10px 10px 18px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px -20px rgba(45,26,71,.5)}
+.card[aria-checked="true"]{border-color:var(--purple);box-shadow:0 0 0 4px rgba(91,59,176,.14)}
+.card[disabled]{cursor:default;transform:none;box-shadow:none}
+.card[disabled]:not(.mine){opacity:.6}
+.ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain}
+.tick{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.card[aria-checked="true"] .tick{background:var(--purple);border-color:var(--purple)}
+.tick svg{width:15px;opacity:0}.card[aria-checked="true"] .tick svg{opacity:1}
+.mine .ph::after{content:"Seu voto";position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;color:#fff;padding:5px 11px;border-radius:999px;background:var(--grad)}
+.brandname{margin:16px 8px 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.name{margin:4px 8px 0;font-size:clamp(20px,1.9vw,24px);font-weight:700;line-height:1.1;letter-spacing:-.025em}
+.desc{margin:8px 8px 0;font-size:15px;color:var(--body)}
+
+/* Regulamento */
+.rules{padding-bottom:150px}
+details{background:var(--card);border-radius:20px;padding:0 22px;margin-top:12px}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--purple)}
+details[open] summary::after{content:"–"}
+details ol{margin:0;padding:0 0 22px 20px;color:var(--body);display:grid;gap:8px;max-width:80ch}
+
+/* Barra fixa */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(229,229,229,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:1160px;margin-inline:auto;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.bar p{margin:0;font-size:15px;color:var(--body);min-width:0}
+.bar p b{color:var(--ink)}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--purple)}
+.btn[disabled]{background:#b9b4c0;cursor:default}
+.ghost{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:13px 22px;font-weight:600;cursor:pointer}
+
+/* Painel de participação */
+.ov{position:fixed;inset:0;z-index:9;background:rgba(16,3,25,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.dlg{background:#fff;border-radius:24px;max-width:480px;width:100%;padding:26px}
+.dlg h2{font-size:26px;letter-spacing:-.025em;margin:0}
+.dlg .sub{margin:6px 0 18px;color:var(--body)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin:0 0 10px}
+.profiles{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.profiles a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.profiles a:hover{border-color:var(--purple)}
+.profiles .f{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.profiles a.done .f{background:var(--lilac);color:var(--ink)}
+.field{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:8px}
+.field:focus-within{border-color:var(--purple)}
+.field span{color:var(--muted);font-weight:600}
+.field input{border:0;outline:0;background:transparent;padding:14px 6px;width:100%;font-size:16px}
+.err{margin:0 0 10px;font-size:14px;color:#b4233c;min-height:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--body);margin:10px 0}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--purple);flex:none}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+
+/* Resultado (equipe) */
+.rlist{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px}
+.rlist li{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px 16px 10px 12px}
+.rlist .pos{font-weight:700;color:var(--muted);text-align:center}
+.rlist .th{width:52px;height:52px;border-radius:10px;object-fit:contain}
+.rlist .nm{font-weight:600;line-height:1.2}
+.rlist .track{height:8px;border-radius:99px;background:#dcd8e0;margin-top:7px;overflow:hidden}
+.rlist .fill{height:100%;border-radius:99px;background:var(--grad)}
+.rlist .pct{font-weight:700;text-align:right;min-width:72px}
+.rlist .pct small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+
+footer{background:var(--ink);color:#c9c3d3;padding-block:36px calc(110px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:#e5e5e5}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <span class="logo" aria-label="Lukka"><svg viewBox="0 -3 784 161" aria-hidden="true"><path d="M0,0H38.5V118H117.5V157.5H0Z M128,0H166.5V79A40.25,40.25 0 0 0 247,79V0H285.5V79A78.75,78.75 0 0 1 128,79Z M316,0H354.5V157.5H316Z M354.5,76L407.5,0H454.5L397.8,81L451.4,157.5H404.4L354.5,86Z M476,0H514.5V157.5H476Z M514.5,76L567.5,0H614.5L557.8,81L611.4,157.5H564.4L514.5,86Z"/><path fill-rule="evenodd" d="M626,157.5V75.75A78.75,78.75 0 0 1 783.5,75.75V157.5H745V117.5H665V157.5Z M665,81.5V75.75A40.25,40.25 0 0 1 745,75.75V81.5Z"/></svg></span>
+  <span class="badge">Grande final · 2026</span>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="eye">Lukka Awards 2026 · Finalistas</p>
+      <h1>Três projetos. <em>Um voto seu.</em></h1>
+    </div>
+    <div>
+      <p class="lead">Nosso time escolheu os três desenvolvimentos mais especiais do ano. Agora é a sua vez: vote no seu favorito e concorra a brindes Lukka.</p>
+      <a class="cta" href="#finalistas">Votar agora</a>
+    </div>
+  </section>
+
+  <section class="wrap prizes" aria-label="Prêmios">
+    <article class="prize you">
+      <span class="k">Prêmio para você</span>
+      <h3>Vote, siga e concorra a brindes Lukka</h3>
+      <p>Escolha seu finalista, siga os 3 perfis e cadastre seu @ do Instagram. Todo mundo que completar os passos entra no sorteio.</p>
+    </article>
+    <article class="prize brand">
+      <span class="k">Prêmio para a marca</span>
+      <h3>A marca mais votada ganha um produto exclusivo Lukka</h3>
+      <p>O projeto com mais votos do público leva para a marca um produto exclusivo desenvolvido pela Lukka, como reconhecimento pelo projeto criado junto com a gente.</p>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-h"><div><p class="eye">Como participar</p><h2>Três passos</h2></div></div>
+    <ol class="steps">
+      <li><b>Escolha seu finalista</b><span>Toque no projeto que você mais gostou.</span></li>
+      <li><b>Siga os 3 perfis</b><span>Seguir todos os perfis é obrigatório para valer no sorteio.</span></li>
+      <li><b>Cadastre seu @</b><span>Informe seu Instagram para participar do sorteio dos brindes.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="finalistas">
+    <div class="sec-h"><div><p class="eye">Os finalistas</p><h2>Qual é o <em>seu</em> favorito?</h2></div></div>
+    <div class="status" id="status" role="status">Carregando…</div>
+    <div class="grid" id="grid" role="radiogroup" aria-label="Finalistas"></div>
+  </section>
+
+  <section class="wrap" id="results" hidden>
+    <p class="eye">Resultado parcial · só para a equipe</p>
+    <h2 style="margin-bottom:6px">Como está a votação</h2>
+    <p style="color:var(--muted);margin:0 0 22px" id="total"></p>
+    <ol class="rlist" id="rlist"></ol>
+  </section>
+
+  <section class="wrap rules" id="regulamento">
+    <p class="eye">Regulamento</p>
+    <details>
+      <summary>Regras do sorteio e da votação</summary>
+      <ol>
+        <li>Para concorrer aos brindes, a pessoa precisa votar em um dos 3 finalistas, seguir os 3 perfis indicados nesta página e cadastrar seu @ do Instagram.</li>
+        <li>Vale 1 participação por @ do Instagram e 1 por aparelho. Cadastros repetidos não aumentam as chances.</li>
+        <li>O perfil precisa estar ativo e seguindo os 3 perfis no momento do sorteio. Perfis falsos ou criados só para o sorteio serão desclassificados.</li>
+        <li>O sorteio será feito entre os @ cadastrados, e o resultado será divulgado no Instagram <b>@lukka_brindes</b>. A Lukka entra em contato com os ganhadores pelo Direct.</li>
+        <li>A marca do projeto com mais votos ao final da campanha recebe um produto exclusivo da Lukka.</li>
+        <li>O @ cadastrado é usado apenas para esta campanha (conferência e sorteio) e não é compartilhado com terceiros.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <p id="pick">Toque em um finalista para escolher.</p>
+    <button class="btn" id="go" type="button" disabled>Continuar</button>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov-t">
+  <form class="dlg" id="form" novalidate>
+    <h2 id="ov-t">Quase lá!</h2>
+    <p class="sub" id="ov-p"></p>
+    <p class="lbl">1 · Siga os 3 perfis</p>
+    <ul class="profiles" id="profiles"></ul>
+    <p class="lbl">2 · Seu Instagram</p>
+    <label class="field"><span>@</span><input id="insta" name="insta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="seuperfil" maxlength="40" aria-label="Seu @ do Instagram"></label>
+    <p class="err" id="err" role="alert"></p>
+    <label class="chk"><input type="checkbox" id="c1"> <span>Sigo os 3 perfis acima.</span></label>
+    <label class="chk"><input type="checkbox" id="c2"> <span>Li e aceito o <a href="#regulamento" id="reg-link">regulamento</a> e autorizo o uso do meu @ para o sorteio.</span></label>
+    <div class="row"><button class="ghost" type="button" id="back">Voltar</button><button class="btn" type="submit" id="send">Votar e participar</button></div>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap in">
+    <span class="logo" aria-label="Lukka"><svg viewBox="0 -3 784 161" aria-hidden="true"><path d="M0,0H38.5V118H117.5V157.5H0Z M128,0H166.5V79A40.25,40.25 0 0 0 247,79V0H285.5V79A78.75,78.75 0 0 1 128,79Z M316,0H354.5V157.5H316Z M354.5,76L407.5,0H454.5L397.8,81L451.4,157.5H404.4L354.5,86Z M476,0H514.5V157.5H476Z M514.5,76L567.5,0H614.5L557.8,81L611.4,157.5H564.4L514.5,86Z"/><path fill-rule="evenodd" d="M626,157.5V75.75A78.75,78.75 0 0 1 783.5,75.75V157.5H745V117.5H665V157.5Z M665,81.5V75.75A40.25,40.25 0 0 1 745,75.75V81.5Z"/></svg></span>
+    <span>Lukka Brindes · Desenvolvimento exclusivo para grandes marcas · <a href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">@lukka_brindes</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ===== Configuração =====
+  // 1) Endereço do App da Web do Google Apps Script (apps-script-finalistas.gs)
+  var API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+  // 2) Os 3 perfis que a pessoa precisa seguir (sem @)
+  var PERFIS = ["lukka_brindes","PERFIL_2","PERFIL_3"];
+
+  var P=[
+    {id:"globo-bradesco",brand:"Natal Bradesco",name:"Globo Palácio Avenida",desc:"O Palácio Avenida, símbolo do Natal Bradesco, dentro de um globo para levar para casa.",img:"../img/globo-bradesco.jpg",bg:"#c9c8bd"},
+    {id:"luminaria-coca",brand:"Coca-Cola FEMSA",name:"Luminária soldadinho e caixa de vitral",desc:"O soldadinho de chumbo virou luminária, com uma caixa de vitral à altura.",img:"../img/luminaria.jpg",bg:"#d6d3c7"},
+    {id:"bolsa-movida",brand:"Movida",name:"Bolsa transparente com LED",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa.",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0"}
+  ];
+  var byId={};P.forEach(function(p){byId[p.id]=p});
+  var $=function(id){return document.getElementById(id)};
+  var grid=$('grid'),status=$('status'),go=$('go'),pick=$('pick'),bar=$('bar'),ov=$('ov');
+  var sel=null,mine=null,canVote=false,busy=false;
+  var check='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  var configured=/^https:\/\/script\.google\.com\//.test(API_URL);
+  var device=store('lukka-final-device');
+  if(!device){device=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);store('lukka-final-device',device)}
+
+  P.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='card';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.id=p.id;
+    var ph=document.createElement('div');ph.className='ph';ph.style.background=p.bg;
+    var im=document.createElement('img');im.src=p.img;im.alt=p.name+' · '+p.brand;ph.appendChild(im);
+    var tk=document.createElement('span');tk.className='tick';tk.innerHTML=check;ph.appendChild(tk);
+    var br=document.createElement('p');br.className='brandname';br.textContent=p.brand;
+    var nm=document.createElement('p');nm.className='name';nm.textContent=p.name;
+    var ds=document.createElement('p');ds.className='desc';ds.textContent=p.desc;
+    b.appendChild(ph);b.appendChild(br);b.appendChild(nm);b.appendChild(ds);
+    b.addEventListener('click',function(){if(mine||!canVote)return;sel=p.id;render()});
+    grid.appendChild(b);
+  });
+
+  var pl=$('profiles');
+  PERFIS.forEach(function(h){
+    var li=document.createElement('li');var a=document.createElement('a');a.href='https://www.instagram.com/'+h+'/';a.target='_blank';a.rel='noopener';
+    var n=document.createElement('span');n.textContent='@'+h;var f=document.createElement('span');f.className='f';f.textContent='Seguir';
+    a.appendChild(n);a.appendChild(f);a.addEventListener('click',function(){a.classList.add('done');f.textContent='Aberto ✓'});
+    li.appendChild(a);pl.appendChild(li);
+  });
+
+  function setStatus(html,ok){status.className='status'+(ok?' ok':'');status.innerHTML=html}
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function render(){
+    grid.querySelectorAll('.card').forEach(function(c){
+      var id=c.dataset.id;c.setAttribute('aria-checked',String(mine?id===mine:id===sel));c.classList.toggle('mine',id===mine);c.disabled=!!mine||!canVote;
+    });
+    if(mine){bar.hidden=true;var ig=store('lukka-final-insta');setStatus('<b>Voto registrado!</b> Você votou em '+esc(byId[mine].name)+(ig?' e está concorrendo com '+esc(ig)+'.':'.')+' Continue seguindo os 3 perfis até o sorteio.',true)}
+    else if(canVote){bar.hidden=false;go.disabled=!sel;pick.innerHTML=sel?'Sua escolha: <b>'+esc(byId[sel].name)+'</b>':'Toque em um finalista para escolher.'}
+  }
+
+  function arroba(v){var s=String(v||'').trim().toLowerCase().replace(/^@+/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[\/?#].*$/,'');return /^[a-z0-9._]{1,30}$/.test(s)?s:''}
+
+  go.addEventListener('click',function(){if(!sel)return;$('ov-p').textContent='Seu voto: '+byId[sel].name+' · '+byId[sel].brand+'.';$('err').textContent='';ov.hidden=false;$('insta').focus()});
+  $('back').addEventListener('click',function(){ov.hidden=true;go.focus()});
+  $('reg-link').addEventListener('click',function(){ov.hidden=true;document.querySelector('#regulamento details').open=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)ov.hidden=true});
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();if(busy||mine||!sel)return;
+    var h=arroba($('insta').value),err=$('err');
+    if(!h){err.textContent='Digite um @ do Instagram válido.';$('insta').focus();return}
+    if(!$('c1').checked){err.textContent='Confirme que você segue os 3 perfis.';return}
+    if(!$('c2').checked){err.textContent='É preciso aceitar o regulamento para participar.';return}
+    if(!configured){err.textContent='A votação ainda não está conectada.';return}
+    err.textContent='';busy=true;var s=$('send');s.disabled=true;s.textContent='Registrando…';var choice=sel;
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:choice,instagram:h,device:device,aceite:true})})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        busy=false;s.disabled=false;s.textContent='Votar e participar';
+        if(d.ok){mine=choice;store('lukka-final-voto',mine);store('lukka-final-insta','@'+h);ov.hidden=true;render();$('finalistas').scrollIntoView()}
+        else if(d.reason==='insta_repetido'){err.textContent='Esse @ já está participando. Cada perfil vota uma vez.'}
+        else if(d.reason==='ja_votou'){mine=d.product||choice;store('lukka-final-voto',mine);ov.hidden=true;render()}
+        else err.textContent='Não foi possível registrar. Confira o @ e tente de novo.';
+      })
+      .catch(function(){busy=false;s.disabled=false;s.textContent='Votar e participar';err.textContent='Sem conexão com a votação. Tente de novo em instantes.'});
+  });
+
+  // Resultado para a equipe: abra a página com ?resultado=SUA_CHAVE
+  var key=(location.search.match(/[?&]resultado=([^&]+)/)||[])[1];
+  function results(){
+    if(!key||!configured)return;
+    fetch(API_URL+'?chave='+encodeURIComponent(decodeURIComponent(key))).then(function(r){return r.json()}).then(function(d){
+      if(!d.counts)return;var c=d.counts,t=d.total||0;$('results').hidden=false;$('total').textContent=t+(t===1?' voto':' votos')+' até agora.';
+      var list=P.slice().sort(function(a,b){return (c[b.id]||0)-(c[a.id]||0)}),max=Math.max(1,c[list[0].id]||0),ol=$('rlist');ol.innerHTML='';
+      list.forEach(function(p,i){var n=c[p.id]||0,pct=t?Math.round(n*100/t):0;var li=document.createElement('li');
+        li.innerHTML='<span class="pos">'+(i+1)+'</span><img class="th" alt="" src="'+p.img+'" style="background:'+p.bg+'"><div><div class="nm">'+esc(p.brand)+' · '+esc(p.name)+'</div><div class="track"><div class="fill" style="width:'+(n/max*100)+'%"></div></div></div><div class="pct">'+pct+'%<small>'+n+(n===1?' voto':' votos')+'</small></div>';ol.appendChild(li)});
+    }).catch(function(){});
+  }
+
+  var prev=store('lukka-final-voto');
+  if(prev&&byId[prev]){mine=prev}
+  else if(configured){canVote=true;setStatus('Escolha um finalista e toque em <b>Continuar</b>. Vale 1 voto por @ do Instagram.')}
+  else{canVote=true;setStatus('<b>Prévia:</b> a votação ainda não está conectada ao Google Apps Script.')}
+  render();results();if(key)setInterval(results,20000);
+})();
+</script>
+</body>
+</html>
