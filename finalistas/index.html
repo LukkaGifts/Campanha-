@@ -188,7 +188,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <article class="prize you">
       <span class="k">Prêmio para você</span>
       <h3>Vote, siga e concorra a brindes Lukka</h3>
-      <p>Escolha seu finalista, siga os 3 perfis e cadastre seu @ do Instagram. Todo mundo que completar os passos entra no sorteio.</p>
+      <p>Escolha seu finalista, siga os 4 perfis e cadastre seu @ do Instagram. Todo mundo que completar os passos entra no sorteio.</p>
     </article>
     <article class="prize brand">
       <span class="k">Prêmio para a marca</span>
@@ -201,7 +201,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <div class="sec-h"><div><p class="eye">Como participar</p><h2>Três passos</h2></div></div>
     <ol class="steps">
       <li><b>Escolha seu finalista</b><span>Toque no projeto que você mais gostou.</span></li>
-      <li><b>Siga os 3 perfis</b><span>Seguir todos os perfis é obrigatório para valer no sorteio.</span></li>
+      <li><b>Siga os 4 perfis</b><span>Seguir todos os perfis é obrigatório para valer no sorteio.</span></li>
       <li><b>Cadastre seu @</b><span>Informe seu Instagram para participar do sorteio dos brindes.</span></li>
     </ol>
   </section>
@@ -224,9 +224,9 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <details>
       <summary>Regras do sorteio e da votação</summary>
       <ol>
-        <li>Para concorrer aos brindes, a pessoa precisa votar em um dos 3 finalistas, seguir os 3 perfis indicados nesta página e cadastrar seu @ do Instagram.</li>
+        <li>Para concorrer aos brindes, a pessoa precisa votar em um dos 3 finalistas, seguir os 4 perfis indicados nesta página e cadastrar seu @ do Instagram.</li>
         <li>Vale 1 participação por @ do Instagram e 1 por aparelho. Cadastros repetidos não aumentam as chances.</li>
-        <li>O perfil precisa estar ativo e seguindo os 3 perfis no momento do sorteio. Perfis falsos ou criados só para o sorteio serão desclassificados.</li>
+        <li>O perfil precisa estar ativo e seguindo os 4 perfis no momento do sorteio. Perfis falsos ou criados só para o sorteio serão desclassificados.</li>
         <li>O sorteio será feito entre os @ cadastrados, e o resultado será divulgado no Instagram <b>@lukka_brindes</b>. A Lukka entra em contato com os ganhadores pelo Direct.</li>
         <li>A marca do projeto com mais votos ao final da campanha recebe um produto exclusivo da Lukka.</li>
         <li>O @ cadastrado é usado apenas para esta campanha (conferência e sorteio) e não é compartilhado com terceiros.</li>
@@ -246,12 +246,12 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   <form class="dlg" id="form" novalidate>
     <h2 id="ov-t">Quase lá!</h2>
     <p class="sub" id="ov-p"></p>
-    <p class="lbl">1 · Siga os 3 perfis</p>
+    <p class="lbl">1 · Siga os 4 perfis</p>
     <ul class="profiles" id="profiles"></ul>
     <p class="lbl">2 · Seu Instagram</p>
     <label class="field"><span>@</span><input id="insta" name="insta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="seuperfil" maxlength="40" aria-label="Seu @ do Instagram"></label>
     <p class="err" id="err" role="alert"></p>
-    <label class="chk"><input type="checkbox" id="c1"> <span>Sigo os 3 perfis acima.</span></label>
+    <label class="chk"><input type="checkbox" id="c1"> <span>Sigo os 4 perfis acima.</span></label>
     <label class="chk"><input type="checkbox" id="c2"> <span>Li e aceito o <a href="#regulamento" id="reg-link">regulamento</a> e autorizo o uso do meu @ para o sorteio.</span></label>
     <div class="row"><button class="ghost" type="button" id="back">Voltar</button><button class="btn" type="submit" id="send">Votar e participar</button></div>
   </form>
@@ -269,8 +269,8 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   // ===== Configuração =====
   // 1) Endereço do App da Web do Google Apps Script (apps-script-finalistas.gs)
   var API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
-  // 2) Os 3 perfis que a pessoa precisa seguir (sem @)
-  var PERFIS = ["lukka_brindes","PERFIL_2","PERFIL_3"];
+  // 2) Os 4 perfis que a pessoa precisa seguir (sem @)
+  var PERFIS = ["karenbrandessusyn","lummacandi","tutincandi","lukka_brindes"];
 
   var P=[
     {id:"globo-bradesco",brand:"Natal Bradesco",name:"Globo Palácio Avenida",desc:"O Palácio Avenida, símbolo do Natal Bradesco, dentro de um globo para levar para casa.",img:"../img/globo-bradesco.jpg",bg:"#c9c8bd",z:1.18},
@@ -331,7 +331,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
       bt.querySelector('.t').textContent=mine?(id===mine?'Seu voto':'Escolher este'):(on?'Escolhido':'Escolher este');
       f.classList.toggle('sel',on);f.classList.toggle('mine',id===mine);f.classList.toggle('off',!!mine&&id!==mine);
     });
-    if(mine){bar.hidden=true;var ig=store('lukka-final-insta');setStatus('<b>Voto registrado!</b> Você votou em '+esc(byId[mine].name)+(ig?' e está concorrendo com '+esc(ig)+'.':'.')+' Continue seguindo os 3 perfis até o sorteio.',true)}
+    if(mine){bar.hidden=true;var ig=store('lukka-final-insta');setStatus('<b>Voto registrado!</b> Você votou em '+esc(byId[mine].name)+(ig?' e está concorrendo com '+esc(ig)+'.':'.')+' Continue seguindo os 4 perfis até o sorteio.',true)}
     else if(canVote){bar.hidden=!(sel||(window.__near&&window.__near()));go.disabled=!sel;pick.innerHTML=sel?'Sua escolha: <b>'+esc(byId[sel].name)+'</b>':'Escolha um finalista para votar.'}
   }
 
@@ -346,7 +346,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     e.preventDefault();if(busy||mine||!sel)return;
     var h=arroba($('insta').value),err=$('err');
     if(!h){err.textContent='Digite um @ do Instagram válido.';$('insta').focus();return}
-    if(!$('c1').checked){err.textContent='Confirme que você segue os 3 perfis.';return}
+    if(!$('c1').checked){err.textContent='Confirme que você segue os 4 perfis.';return}
     if(!$('c2').checked){err.textContent='É preciso aceitar o regulamento para participar.';return}
     if(!configured){err.textContent='A votação ainda não está conectada.';return}
     err.textContent='';busy=true;var s=$('send');s.disabled=true;s.textContent='Registrando…';var choice=sel;
