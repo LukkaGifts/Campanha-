@@ -13,7 +13,7 @@
    gradiente roxo-laranja só no selo do voto. Uma só aparência (clara), por escolha. */
 :root{
   color-scheme:light;
-  --bg:#e5e5e5; --card:#f2f1f3; --ink:#2D1A47; --deep:#100319; --body:#4a4157; --muted:#776e82;
+  --bg:#e5e5e5; --card:#f2f1f3; --ink:#191020; --deep:#100319; --body:#4a4157; --muted:#776e82;
   --line:#cfcbd4; --lilac:#c9bcff; --purple:#5b3bb0; --orange:#ff6a3d;
   --grad:linear-gradient(110deg,#7b4bd8,#e8456b 60%,#ff7a3d);
   --font:"Outfit",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
@@ -50,13 +50,13 @@ h1 em{font-style:normal;color:var(--purple)}
 @media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:2px solid transparent;border-radius:20px;padding:8px 8px 14px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;min-width:0}
-.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(45,26,71,.45)}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(25,16,32,.45)}
 .card[aria-checked="true"]{border-color:var(--purple);box-shadow:0 0 0 4px rgba(91,59,176,.14)}
 .card[disabled]{cursor:default;transform:none}
 .card[disabled]:not(.mine){opacity:.62}
 .ph{position:relative;aspect-ratio:1;max-width:100%;border-radius:14px;overflow:hidden;background:#dcd8e0}
 .ph img{width:100%;height:100%;object-fit:contain}
-.ph.ty{display:grid;place-items:center;background:linear-gradient(160deg,#2D1A47,#5b3bb0);color:#fff;padding:14px;text-align:center}
+.ph.ty{display:grid;place-items:center;background:linear-gradient(160deg,#191020,#5b3bb0);color:#fff;padding:14px;text-align:center}
 .ph.ty span{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .ph.ty small{display:block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .num{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink);font-variant-numeric:tabular-nums}
@@ -89,7 +89,7 @@ h1 em{font-style:normal;color:var(--purple)}
 .rlist li{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px 16px 10px 12px}
 .rlist .pos{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
 .rlist .th{width:52px;height:52px;border-radius:10px;object-fit:contain;background:#dcd8e0}
-.rlist .th.ty{background:linear-gradient(160deg,#2D1A47,#5b3bb0)}
+.rlist .th.ty{background:linear-gradient(160deg,#191020,#5b3bb0)}
 .rlist .nm{font-weight:600;line-height:1.2}
 .rlist .track{height:8px;border-radius:99px;background:#dcd8e0;margin-top:7px;overflow:hidden}
 .rlist .fill{height:100%;border-radius:99px;background:var(--grad);transition:width .6s ease}
