@@ -1,0 +1,2 @@
+Coloque aqui os arquivos da fonte Carbona:
+Carbona-Regular, Carbona-SemiBold e Carbona-Bold (.woff2 ou .otf).
