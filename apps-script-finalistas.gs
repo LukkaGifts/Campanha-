@@ -6,7 +6,7 @@
  * A contagem só é devolvida com a chave da equipe (?chave=...), para o
  * resultado não ficar público durante a campanha.
  */
-var FINALISTAS = ['globo-bradesco', 'luminaria-coca', 'bolsa-movida'];
+var FINALISTAS = ['globo-bradesco', 'tote-plie', 'bolsa-movida'];
 var CHAVE_EQUIPE = 'troque-esta-chave';   // mude antes de publicar
 
 function aba_() {
