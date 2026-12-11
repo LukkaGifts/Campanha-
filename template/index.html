@@ -61,7 +61,21 @@ main{display:grid;place-items:start center;padding:28px 16px 60px;overflow:hidde
 .pillw{text-align:center;margin-top:60px}
 .pill{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:999px;padding:30px 50px;font-size:38px;font-weight:600}
 .dark .pill{background:#fff;color:var(--ink)}
-.dark .cd{background:#2a2033;color:#fff}.dark .b,.dark .nm{color:#fff}
+.dark .cd{background:#2a2033;color:#fff}
+.list{flex:1;min-height:0;display:flex;flex-direction:column}
+.row{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
+.row.rev{grid-template-columns:1fr 1.3fr}.row.rev .ph{order:2}
+.ph{position:relative;height:100%;min-height:0;border-radius:28px;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%}
+.info{min-width:0;overflow:hidden}
+.big{display:block;font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}
+.big small{font-size:.24em;letter-spacing:.02em;color:#776e82;font-weight:600;margin-left:8px}
+.dark .big{color:#fff}.dark .big small{color:#b9b0c4}
+.brandname{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brandname::before{content:"";width:28px;height:3px;background:currentColor;flex:none}
+.pname{font-weight:700;line-height:1;letter-spacing:-.04em}
+.pdesc{color:#4a4157;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.dark .pdesc{color:#d9d3e0}.dark .b,.dark .nm{color:#fff}
 </style>
 </head><body>
 <div class="app">
@@ -89,6 +103,9 @@ main{display:grid;place-items:start center;padding:28px 16px 60px;overflow:hidde
   </fieldset>
 
   <fieldset><legend>Produtos</legend>
+    <label>Visual dos produtos
+      <select id="lay"><option value="lp">Igual à LP (foto + número + texto)</option><option value="grade">Grade de cards</option></select>
+    </label>
     <label>Quantidade
       <select id="qtd"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
     </label>
@@ -116,10 +133,10 @@ main{display:grid;place-items:start center;padding:28px 16px 60px;overflow:hidde
 (function(){
 var LOGO='<svg viewBox="0 -3 784 161" aria-hidden="true"><path d="M0,0H38.5V118H117.5V157.5H0Z M128,0H166.5V79A40.25,40.25 0 0 0 247,79V0H285.5V79A78.75,78.75 0 0 1 128,79Z M316,0H354.5V157.5H316Z M354.5,76L407.5,0H454.5L397.8,81L451.4,157.5H404.4L354.5,86Z M476,0H514.5V157.5H476Z M514.5,76L567.5,0H614.5L557.8,81L611.4,157.5H564.4L514.5,86Z"/><path fill-rule="evenodd" d="M626,157.5V75.75A78.75,78.75 0 0 1 783.5,75.75V157.5H745V117.5H665V157.5Z M665,81.5V75.75A40.25,40.25 0 0 1 745,75.75V81.5Z"/></svg>';
 var EX=[
- {brand:"Natal Bradesco",name:"Globo Palácio Avenida",img:"../img/globo-bradesco-final.jpg"},
- {brand:"Pliê",name:"Tote bag Original Athletics",img:"../img/plie-final.jpg"},
- {brand:"Stanley",name:"Tote bag com lenço estampado",img:"../img/stanley-final.jpg"},
- {brand:"Movida",name:"Bolsa transparente com LED",img:"../img/bolsa-movida.jpg",fit:"contain"}
+ {brand:"Natal Bradesco",name:"Globo Palácio Avenida",img:"../img/globo-bradesco-final.jpg",bg:"#d7cccb",desc:"O Palácio iluminado dentro de uma redoma, com placa personalizada."},
+ {brand:"Pliê",name:"Tote bag Original Athletics",img:"../img/plie-final.jpg",bg:"#c8c8bc",desc:"Tote bag com a assinatura Original Athletics, feita para carregar a marca no dia a dia."},
+ {brand:"Stanley",name:"Tote bag com lenço estampado",img:"../img/stanley-final.jpg",bg:"#d9d6d0",desc:"Tote bag com estampa floral exclusiva e lenço combinando: um kit que vira acessório do dia a dia."},
+ {brand:"Movida",name:"Bolsa transparente com LED",img:"../img/bolsa-movida.jpg",fit:"contain",bg:"#f0f0f0",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa."}
 ];
 var prods=EX.map(function(p){return Object.assign({},p)});
 var fmt='post';
@@ -134,6 +151,7 @@ function buildForm(){
     d.innerHTML='<div class="top"><span class="thumb" style="background-image:url(\''+(p.img||'')+'\')"></span><b>Produto '+String(i+1).padStart(2,'0')+'</b></div>'+
       '<label>Marca<input type="text" value="'+esc(p.brand)+'" data-k="brand"></label>'+
       '<label>Nome do produto<input type="text" value="'+esc(p.name)+'" data-k="name"></label>'+
+      '<label>Descrição (visual LP)<textarea data-k="desc">'+esc(p.desc||'')+'</textarea></label>'+
       '<label>Foto<input class="file" type="file" accept="image/*"></label>'+
       '<label>Enquadramento<select data-k="fit"><option value="cover">Preencher o espaço</option><option value="contain"'+(p.fit==='contain'?' selected':'')+'>Mostrar a foto inteira</option></select></label>';
     d.querySelectorAll('[data-k]').forEach(function(inp){inp.addEventListener(inp.tagName==='SELECT'?'change':'input',function(){p[inp.dataset.k]=inp.value;render()})});
@@ -151,7 +169,19 @@ function render(){
     '<p class="eye" style="margin-top:'+(story?100:44)+'px'+(story?'':';font-size:24px')+'">'+esc($('eye').value)+'</p>'+
     '<h2 style="font-size:'+h+'px;margin-top:'+(story?30:16)+'px">'+esc($('t1').value)+($('t2').value?'<br>'+esc($('t2').value):'')+'</h2>';
   if($('lead').value.trim())html+='<p class="lead" style="font-size:'+(story?38:30)+'px;margin-top:'+(story?40:24)+'px">'+esc($('lead').value)+'</p>';
-  if(n>0){
+  if(n>0&&$('lay').value==='lp'){
+    var K={post:[[150,60,30,22],[110,46,24,19],[78,34,0,16],[62,28,0,14]],story:[[170,72,36,26],[130,56,28,22],[96,42,22,18],[76,34,0,16]]}[fmt][n-1];
+    html+='<div class="list" style="margin-top:'+(story?56:30)+'px;gap:'+(story?28:18)+'px">';
+    for(var i=0;i<n;i++){var p=prods[i]||{};
+      html+='<div class="row'+(i%2?' rev':'')+'" style="gap:'+(story?40:32)+'px"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'cover')+'">':'')+'</div>'+
+        '<div class="info">'+($('nums').checked?'<span class="big" style="font-size:'+K[0]+'px;margin-bottom:'+Math.round(K[3]*.8)+'px">'+String(i+1).padStart(2,'0')+'<small>/ '+String(n).padStart(2,'0')+'</small></span>':'')+
+        '<p class="brandname" style="font-size:'+K[3]+'px">'+esc(p.brand||'')+'</p>'+
+        '<p class="pname" style="font-size:'+K[1]+'px;margin-top:'+Math.round(K[3]*.6)+'px">'+esc(p.name||'')+'</p>'+
+        (K[2]&&p.desc?'<p class="pdesc" style="font-size:'+K[2]+'px;margin-top:'+Math.round(K[3]*.8)+'px;-webkit-line-clamp:'+(n>=3?2:3)+'">'+esc(p.desc)+'</p>':'')+
+        '</div></div>';
+    }
+    html+='</div>';
+  } else if(n>0){
     var c=cols(n),rows=Math.ceil(n/c);
     html+='<div class="grid" style="margin-top:'+(story?56:30)+'px;grid-template-columns:repeat('+c+',1fr);grid-template-rows:repeat('+rows+',1fr)">';
     for(var i=0;i<n;i++){var p=prods[i]||{};
@@ -175,7 +205,7 @@ function fit(){
 }
 document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){fmt=b.dataset.fmt;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
 ['eye','t1','t2','lead','bar','cta'].forEach(function(id){$(id).addEventListener('input',render)});
-['tema','tsize','nums'].forEach(function(id){$(id).addEventListener('change',render)});
+['tema','tsize','nums','lay'].forEach(function(id){$(id).addEventListener('change',render)});
 $('qtd').addEventListener('change',function(){buildForm();render()});
 $('reset').addEventListener('click',function(){location.reload()});
 window.addEventListener('resize',fit);
