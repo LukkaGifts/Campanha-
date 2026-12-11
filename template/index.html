@@ -138,13 +138,16 @@ var EX=[
  {brand:"Natal Bradesco",name:"Globo Palácio Avenida",img:"../img/globo-bradesco-final.jpg",bg:"#d7cccb",desc:"O Palácio iluminado dentro de uma redoma, com placa personalizada."},
  {brand:"Pliê",name:"Tote bag Original Athletics",img:"../img/plie-final.jpg",bg:"#c8c8bc",desc:"Tote bag com a assinatura Original Athletics, feita para carregar a marca no dia a dia."},
  {brand:"Stanley",name:"Tote bag com lenço estampado",img:"../img/stanley-final.jpg",bg:"#d9d6d0",desc:"Tote bag com estampa floral exclusiva e lenço combinando: um kit que vira acessório do dia a dia."},
- {brand:"Movida",name:"Bolsa transparente com LED",img:"../img/bolsa-movida.jpg",fit:"contain",bg:"#f0f0f0",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa."}
+ {brand:"Movida",name:"Bolsa transparente com LED",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa."}
 ];
 var prods=EX.map(function(p){return Object.assign({},p)});
 var fmt='post';
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+function sampleBg(url,cb){var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);
+  var pts=[[2,2],[c.width-3,2],[2,c.height-3],[c.width-3,c.height-3]],r=0,g=0,b=0;pts.forEach(function(q){var d=x.getImageData(q[0],q[1],1,1).data;r+=d[0];g+=d[1];b+=d[2]});
+  cb('rgb('+Math.round(r/4)+','+Math.round(g/4)+','+Math.round(b/4)+')')}catch(e){}};im.src=url}
 function buildForm(){
   var n=+$('qtd').value,box=$('prods');box.innerHTML='';
   for(var i=0;i<n;i++){(function(i){
@@ -155,9 +158,9 @@ function buildForm(){
       '<label>Nome do produto<input type="text" value="'+esc(p.name)+'" data-k="name"></label>'+
       '<label>Descrição (visual LP)<textarea data-k="desc">'+esc(p.desc||'')+'</textarea></label>'+
       '<label>Foto<input class="file" type="file" accept="image/*"></label>'+
-      '<label>Enquadramento<select data-k="fit"><option value="cover">Preencher o espaço</option><option value="contain"'+(p.fit==='contain'?' selected':'')+'>Mostrar a foto inteira</option></select></label>';
+      '<label>Enquadramento<select data-k="fit"><option value="contain">Mostrar a foto inteira</option><option value="cover"'+(p.fit==='cover'?' selected':'')+'>Preencher o espaço (corta)</option></select></label>';
     d.querySelectorAll('[data-k]').forEach(function(inp){inp.addEventListener(inp.tagName==='SELECT'?'change':'input',function(){p[inp.dataset.k]=inp.value;render()})});
-    d.querySelector('input[type=file]').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){p.img=r.result;d.querySelector('.thumb').style.backgroundImage='url('+r.result+')';render()};r.readAsDataURL(f)});
+    d.querySelector('input[type=file]').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){p.img=r.result;sampleBg(r.result,function(c){p.bg=c;render()});d.querySelector('.thumb').style.backgroundImage='url('+r.result+')';render()};r.readAsDataURL(f)});
     box.appendChild(d);
   })(i)}
 }
@@ -166,7 +169,7 @@ function cols(n){return n<=1?1:n===3?3:2}
 function render(){
   var el=$('peca'),n=+$('qtd').value,story=fmt==='story',ts=+$('tsize').value;
   el.className='f '+fmt+($('tema').value==='dark'?' dark':'');
-  var h=(story?124:92)*ts;
+  var lpG=$('lay').value==='lp'&&((!story&&n>=3)||(story&&n===4));var h=(story?124:(lpG?76:92))*ts;
   var html='<div class="logo">'+LOGO+'</div>'+
     '<p class="eye" style="margin-top:'+(story?100:44)+'px'+(story?'':';font-size:24px')+'">'+esc($('eye').value)+'</p>'+
     '<h2 style="font-size:'+h+'px;margin-top:'+(story?30:16)+'px">'+esc($('t1').value)+($('t2').value?'<br>'+esc($('t2').value):'')+'</h2>';
@@ -176,7 +179,7 @@ function render(){
     var c2=n===3?3:2,r2=Math.ceil(n/c2),nf=n===3?54:64,mf=n===3?26:30;
     html+='<div class="grid" style="margin-top:'+(story?56:30)+'px;gap:'+(story?34:22)+'px 22px;grid-template-columns:repeat('+c2+',1fr);grid-template-rows:repeat('+r2+',1fr)">';
     for(var i=0;i<n;i++){var p=prods[i]||{};
-      html+='<div class="lpc"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'cover')+'">':'')+'</div>'+
+      html+='<div class="lpc"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'contain')+'">':'')+'</div>'+
         '<div class="lpt" style="height:'+Math.round(mf*2.15+30)+'px">'+($('nums').checked?'<span class="big" style="font-size:'+nf+'px">'+String(i+1).padStart(2,'0')+'<small>/ '+String(n).padStart(2,'0')+'</small></span>':'')+
         '<div style="min-width:0"><p class="brandname" style="font-size:14px">'+esc(p.brand||'')+'</p><p class="pname" style="font-size:'+mf+'px;margin-top:6px">'+esc(p.name||'')+'</p></div></div></div>';
     }
@@ -185,7 +188,7 @@ function render(){
     var K={post:[[150,60,30,22],[110,46,24,19],[78,34,0,16],[62,28,0,14]],story:[[170,72,36,26],[130,56,28,22],[96,42,22,18],[76,34,0,16]]}[fmt][n-1];
     html+='<div class="list" style="margin-top:'+(story?56:30)+'px;gap:'+(story?28:18)+'px">';
     for(var i=0;i<n;i++){var p=prods[i]||{};
-      html+='<div class="row'+(i%2?' rev':'')+'" style="gap:'+(story?40:32)+'px"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'cover')+'">':'')+'</div>'+
+      html+='<div class="row'+(i%2?' rev':'')+'" style="gap:'+(story?40:32)+'px"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'contain')+'">':'')+'</div>'+
         '<div class="info">'+($('nums').checked?'<span class="big" style="font-size:'+K[0]+'px;margin-bottom:'+Math.round(K[3]*.8)+'px">'+String(i+1).padStart(2,'0')+'<small>/ '+String(n).padStart(2,'0')+'</small></span>':'')+
         '<p class="brandname" style="font-size:'+K[3]+'px">'+esc(p.brand||'')+'</p>'+
         '<p class="pname" style="font-size:'+K[1]+'px;margin-top:'+Math.round(K[3]*.6)+'px">'+esc(p.name||'')+'</p>'+
@@ -197,14 +200,14 @@ function render(){
     var c=cols(n),rows=Math.ceil(n/c);
     html+='<div class="grid" style="margin-top:'+(story?56:30)+'px;grid-template-columns:repeat('+c+',1fr);grid-template-rows:repeat('+rows+',1fr)">';
     for(var i=0;i<n;i++){var p=prods[i]||{};
-      html+='<div class="cd"><div class="im">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'cover')+'">':'')+($('nums').checked?'<span class="n">'+String(i+1).padStart(2,'0')+'</span>':'')+'</div><p class="b">'+esc(p.brand||'')+'</p><p class="nm">'+esc(p.name||'')+'</p></div>';
+      html+='<div class="cd"><div class="im">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'contain')+'">':'')+($('nums').checked?'<span class="n">'+String(i+1).padStart(2,'0')+'</span>':'')+'</div><p class="b">'+esc(p.brand||'')+'</p><p class="nm">'+esc(p.name||'')+'</p></div>';
     }
     html+='</div>';
   } else html+='<div style="flex:1"></div>';
   if(story){if($('cta').value.trim())html+='<div class="pillw"><span class="pill">'+esc($('cta').value)+'</span></div>'}
   else if($('bar').value.trim()){
     var b=esc($('bar').value).replace(/^([^:]{1,40}):/,'<b>$1:</b>');
-    html+='<div class="bar">'+b+'</div>';
+    html+='<div class="bar"'+(lpG?' style="padding:32px 80px;font-size:28px"':'')+'>'+b+'</div>';
   } else html+='<div style="height:80px"></div>';
   el.innerHTML=html;fit();
 }
@@ -229,6 +232,7 @@ $('dl').addEventListener('click',function(){
   }).catch(function(){alert('Não consegui gerar a imagem. Tente de novo ou use outra foto.')}).finally(function(){st.style.transform=old;btn.disabled=false;btn.textContent='Baixar PNG'});
 });
 buildForm();render();
+prods.forEach(function(p){if(p.img)sampleBg(p.img,function(c){p.bg=c;render()})});
 document.fonts&&document.fonts.ready.then(render);
 })();
 </script>
