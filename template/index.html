@@ -68,6 +68,8 @@ main{display:grid;place-items:start center;padding:28px 16px 60px;overflow:hidde
 .ph{position:relative;height:100%;min-height:0;border-radius:28px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%}
 .info{min-width:0;overflow:hidden}
+.lpc{display:flex;flex-direction:column;min-height:0}.lpc .ph{flex:1;height:auto}
+.lpt{display:flex;align-items:flex-start;gap:16px;margin-top:16px;flex:none}.lpt .big{white-space:nowrap;flex:none}.lpt .big{line-height:.78}.lpt .pname{line-height:1.05}
 .big{display:block;font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}
 .big small{font-size:.24em;letter-spacing:.02em;color:#776e82;font-weight:600;margin-left:8px}
 .dark .big{color:#fff}.dark .big small{color:#b9b0c4}
@@ -169,7 +171,17 @@ function render(){
     '<p class="eye" style="margin-top:'+(story?100:44)+'px'+(story?'':';font-size:24px')+'">'+esc($('eye').value)+'</p>'+
     '<h2 style="font-size:'+h+'px;margin-top:'+(story?30:16)+'px">'+esc($('t1').value)+($('t2').value?'<br>'+esc($('t2').value):'')+'</h2>';
   if($('lead').value.trim())html+='<p class="lead" style="font-size:'+(story?38:30)+'px;margin-top:'+(story?40:24)+'px">'+esc($('lead').value)+'</p>';
-  if(n>0&&$('lay').value==='lp'){
+  var lpGrid=$('lay').value==='lp'&&((!story&&n>=3)||(story&&n===4));
+  if(n>0&&lpGrid){
+    var c2=n===3?3:2,r2=Math.ceil(n/c2),nf=n===3?54:64,mf=n===3?26:30;
+    html+='<div class="grid" style="margin-top:'+(story?56:30)+'px;gap:'+(story?34:22)+'px 22px;grid-template-columns:repeat('+c2+',1fr);grid-template-rows:repeat('+r2+',1fr)">';
+    for(var i=0;i<n;i++){var p=prods[i]||{};
+      html+='<div class="lpc"><div class="ph" style="background:'+(p.bg||'#ececec')+'">'+(p.img?'<img src="'+p.img+'" alt="" style="object-fit:'+(p.fit||'cover')+'">':'')+'</div>'+
+        '<div class="lpt" style="height:'+Math.round(mf*2.15+30)+'px">'+($('nums').checked?'<span class="big" style="font-size:'+nf+'px">'+String(i+1).padStart(2,'0')+'<small>/ '+String(n).padStart(2,'0')+'</small></span>':'')+
+        '<div style="min-width:0"><p class="brandname" style="font-size:14px">'+esc(p.brand||'')+'</p><p class="pname" style="font-size:'+mf+'px;margin-top:6px">'+esc(p.name||'')+'</p></div></div></div>';
+    }
+    html+='</div>';
+  } else if(n>0&&$('lay').value==='lp'){
     var K={post:[[150,60,30,22],[110,46,24,19],[78,34,0,16],[62,28,0,14]],story:[[170,72,36,26],[130,56,28,22],[96,42,22,18],[76,34,0,16]]}[fmt][n-1];
     html+='<div class="list" style="margin-top:'+(story?56:30)+'px;gap:'+(story?28:18)+'px">';
     for(var i=0;i<n;i++){var p=prods[i]||{};
