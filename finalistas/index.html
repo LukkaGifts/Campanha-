@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lukka Awards 2026 · Finalistas</title>
-<meta name="description" content="Vote no seu projeto favorito entre os 3 finalistas do Lukka Awards 2026 e concorra a brindes Lukka.">
+<meta name="description" content="Vote no seu projeto favorito entre os 4 finalistas do Lukka Awards 2026 e concorra a brindes Lukka.">
 <meta property="og:title" content="Lukka Awards 2026 · Vote nos finalistas">
-<meta property="og:description" content="Três projetos desenvolvidos pela Lukka para grandes marcas. Vote, siga os perfis e concorra a brindes.">
-<meta property="og:image" content="https://lukkagifts.github.io/Campanha-/img/og-finalistas-3.jpg?v=5">
+<meta property="og:description" content="Quatro projetos desenvolvidos pela Lukka para grandes marcas. Vote, siga os perfis e concorra a brindes.">
+<meta property="og:image" content="https://lukkagifts.github.io/Campanha-/img/og-finalistas-4.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -183,10 +183,10 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   <section class="wrap hero">
     <div>
       <p class="eye">Lukka Awards 2026 · Finalistas</p>
-      <h1>Três projetos. <em>Um voto seu.</em></h1>
+      <h1>Quatro projetos. <em>Um voto seu.</em></h1>
     </div>
     <div>
-      <p class="lead">Nosso time escolheu os três desenvolvimentos mais especiais do ano. Agora é a sua vez: vote no seu favorito e concorra a brindes Lukka.</p>
+      <p class="lead">Nosso time escolheu os quatro desenvolvimentos mais especiais do ano. Agora é a sua vez: vote no seu favorito e concorra a brindes Lukka.</p>
       <a class="cta" href="#finalistas">Votar agora</a>
     </div>
   </section>
@@ -232,7 +232,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <details>
       <summary>Regras do sorteio e da votação</summary>
       <ol>
-        <li>Para concorrer aos brindes, a pessoa precisa votar em um dos 3 finalistas, seguir os 4 perfis indicados nesta página e cadastrar seu @ do Instagram.</li>
+        <li>Para concorrer aos brindes, a pessoa precisa votar em um dos 4 finalistas, seguir os 4 perfis indicados nesta página e cadastrar seu @ do Instagram.</li>
         <li>Vale 1 participação por @ do Instagram e 1 por aparelho. Cadastros repetidos não aumentam as chances.</li>
         <li>O perfil precisa estar ativo e seguindo os 4 perfis no momento do sorteio. Perfis falsos ou criados só para o sorteio serão desclassificados.</li>
         <li>O sorteio será feito entre os @ cadastrados, e o resultado será divulgado no Instagram <b>@lukka_brindes</b>. A Lukka entra em contato com os ganhadores pelo Direct.</li>
@@ -283,7 +283,8 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   var P=[
     {id:"globo-bradesco",brand:"Natal Bradesco",name:"Globo Palácio Avenida",desc:"O Palácio iluminado dentro de uma redoma, com placa personalizada.",img:"../img/globo-bradesco-final.jpg",bg:"#d7cccb"},
     {id:"tote-plie",brand:"Pliê",name:"Tote bag Original Athletics",desc:"Tote bag com a assinatura Original Athletics, feita para carregar a marca no dia a dia.",img:"../img/plie-final.jpg",bg:"#c8c8bc"},
-    {id:"bolsa-movida",brand:"Movida",name:"Bolsa transparente com LED",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa.",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0",z:1.05}
+    {id:"tote-stanley",brand:"Stanley",name:"Tote bag com lenço estampado",desc:"Tote bag com estampa floral exclusiva e lenço combinando: um kit que vira acessório do dia a dia.",img:"../img/stanley-final.jpg",bg:"#c9cac1"},
+  {id:"bolsa-movida",brand:"Movida",name:"Bolsa transparente com LED",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa.",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0",z:1.05}
   ];
   var byId={};P.forEach(function(p){byId[p.id]=p});
   var $=function(id){return document.getElementById(id)};
@@ -300,7 +301,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     var art=document.createElement('article');art.className='fin';art.dataset.id=p.id;
     var ph=document.createElement('div');ph.className='ph';ph.style.background=p.bg;if(p.z)ph.style.setProperty('--z',p.z);
     var im=document.createElement('img');im.src=p.img;im.alt=p.name+' · '+p.brand;ph.appendChild(im);
-    var big=document.createElement('span');big.className='big';big.setAttribute('aria-hidden','true');big.innerHTML=String(n+1).padStart(2,'0')+'<small>/ 03</small>';
+    var big=document.createElement('span');big.className='big';big.setAttribute('aria-hidden','true');big.innerHTML=String(n+1).padStart(2,'0')+'<small>/ '+String(P.length).padStart(2,'0')+'</small>';
     var info=document.createElement('div');info.className='info';
     var br=document.createElement('p');br.className='brandname';br.textContent=p.brand;
     var nm=document.createElement('h3');nm.className='name';nm.textContent=p.name;
