@@ -61,6 +61,7 @@ h1 em,h2 em{font-style:normal;color:var(--purple)}
 .prize h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
 .prize.you h3{color:#fff}
 .prize p{margin:0;max-width:44ch}
+.handles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.handles a{font-size:14px;font-weight:600;text-decoration:none;color:#191020;background:#fff;border:1px solid #191020;border-radius:999px;padding:7px 14px}.handles a:hover{background:#191020;color:#fff}.handles.dark a{border-color:#fff}
 .prize.brand p{color:var(--body)}
 
 /* Como participar */
@@ -68,7 +69,7 @@ h1 em,h2 em{font-style:normal;color:var(--purple)}
 h2{margin:10px 0 0;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.04em;line-height:1;font-weight:700}
 .steps{list-style:none;margin:0 0 64px;padding:0;display:grid;gap:12px;counter-reset:s}
 @media (min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:16px}}
-.steps li{counter-increment:s;background:var(--card);border-radius:20px;padding:22px 22px 24px;display:grid;gap:6px}
+.steps li{counter-increment:s;background:var(--card);border-radius:20px;padding:22px 22px 24px;display:grid;gap:6px;align-content:start}
 .steps li::before{content:counter(s,decimal-leading-zero);font-size:13px;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums}
 .steps b{font-size:19px;letter-spacing:-.015em}
 .steps span{color:var(--body);font-size:15px}
@@ -195,6 +196,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
       <span class="k">Prêmio para você</span>
       <h3>Vote, siga e concorra a brindes Lukka</h3>
       <p>Escolha seu finalista, siga os 4 perfis e cadastre seu @ do Instagram. Todo mundo que completar os passos entra no sorteio.</p>
+      <div class="handles dark"><a href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">@lukka_brindes</a><a href="https://www.instagram.com/karenbrandessusyn/" target="_blank" rel="noopener">@karenbrandessusyn</a><a href="https://www.instagram.com/lummacandi/" target="_blank" rel="noopener">@lummacandi</a><a href="https://www.instagram.com/tutincandi/" target="_blank" rel="noopener">@tutincandi</a></div>
     </article>
     <article class="prize brand">
       <span class="k">Prêmio para a marca</span>
@@ -207,7 +209,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     <div class="sec-h"><div><p class="eye">Como participar</p><h2>Três passos</h2></div></div>
     <ol class="steps">
       <li><b>Escolha seu finalista</b><span>Toque no projeto que você mais gostou.</span></li>
-      <li><b>Siga os 4 perfis</b><span>Seguir todos os perfis é obrigatório para valer no sorteio.</span></li>
+      <li><b>Siga os 4 perfis</b><span>Seguir todos os perfis é obrigatório para valer no sorteio.</span><div class="handles"><a href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">@lukka_brindes</a><a href="https://www.instagram.com/karenbrandessusyn/" target="_blank" rel="noopener">@karenbrandessusyn</a><a href="https://www.instagram.com/lummacandi/" target="_blank" rel="noopener">@lummacandi</a><a href="https://www.instagram.com/tutincandi/" target="_blank" rel="noopener">@tutincandi</a></div></li>
       <li><b>Cadastre seu @</b><span>Informe seu Instagram para participar do sorteio dos brindes.</span></li>
     </ol>
   </section>
@@ -276,7 +278,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   // 1) Endereço do App da Web do Google Apps Script (apps-script-finalistas.gs)
   var API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
   // 2) Os 4 perfis que a pessoa precisa seguir (sem @)
-  var PERFIS = ["karenbrandessusyn","lummacandi","tutincandi","lukka_brindes"];
+  var PERFIS = ["lukka_brindes","karenbrandessusyn","lummacandi","tutincandi"];
 
   var P=[
     {id:"globo-bradesco",brand:"Natal Bradesco",name:"Globo Palácio Avenida",desc:"O Palácio iluminado dentro de uma redoma, com base de madeira e placa personalizada.",img:"../img/globo-bradesco-final.jpg",bg:"#d7cccb"},
