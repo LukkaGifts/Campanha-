@@ -357,7 +357,10 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     if(!h){err.textContent='Digite um @ do Instagram válido.';$('insta').focus();return}
     if(!$('c1').checked){err.textContent='Confirme que você segue os 4 perfis.';return}
     if(!$('c2').checked){err.textContent='É preciso aceitar o regulamento para participar.';return}
-    if(!configured){err.textContent='A votação ainda não está conectada.';return}
+    if(!configured){
+      // Modo provisório: guarda o voto neste aparelho e envia sozinho quando a planilha for conectada
+      store('lukka-final-pendente',JSON.stringify({product:sel,instagram:h,device:device,aceite:true,quando:new Date().toISOString()}));
+      mine=sel;store('lukka-final-voto',mine);store('lukka-final-insta','@'+h);ov.hidden=true;render();$('finalistas').scrollIntoView();return}
     err.textContent='';busy=true;var s=$('send');s.disabled=true;s.textContent='Registrando…';var choice=sel;
     fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:choice,instagram:h,device:device,aceite:true})})
       .then(function(r){return r.json()})
@@ -386,7 +389,10 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   var prev=store('lukka-final-voto');
   if(prev&&byId[prev]){mine=prev}
   else if(configured){canVote=true;setStatus('Escolha um finalista e toque em <b>Continuar</b>. Vale 1 voto por @ do Instagram.')}
-  else{canVote=true;setStatus('<b>Prévia:</b> a votação ainda não está conectada ao Google Apps Script.')}
+  else{canVote=true;setStatus('Escolha um finalista e toque em <b>Continuar</b>. Vale 1 voto por @ do Instagram.')}
+  // Envia votos guardados no modo provisório assim que a planilha estiver conectada
+  var pend=store('lukka-final-pendente');
+  if(configured&&pend){try{fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:pend}).then(function(r){return r.json()}).then(function(d){if(d.ok||d.reason==='ja_votou'||d.reason==='insta_repetido')store('lukka-final-pendente','')}).catch(function(){})}catch(e){}}
   render();results();if(key)setInterval(results,20000);
 })();
 </script>
