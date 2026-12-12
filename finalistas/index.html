@@ -277,6 +277,8 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   // ===== Configuração =====
   // 1) Endereço do App da Web do Google Apps Script (apps-script-finalistas.gs)
   var API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+  // Enquanto a planilha não estiver conectada, cada participação chega por e-mail (FormSubmit)
+  var EMAIL_URL = "https://formsubmit.co/ajax/marketing@lukka.com.br";
   // 2) Os 4 perfis que a pessoa precisa seguir (sem @)
   var PERFIS = ["karenbrandessusyn","lummacandi","tutincandi","lukka_brindes"];
 
@@ -360,6 +362,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
     if(!configured){
       // Modo provisório: guarda o voto neste aparelho e envia sozinho quando a planilha for conectada
       store('lukka-final-pendente',JSON.stringify({product:sel,instagram:h,device:device,aceite:true,quando:new Date().toISOString()}));
+      porEmail(sel,h);
       mine=sel;store('lukka-final-voto',mine);store('lukka-final-insta','@'+h);ov.hidden=true;render();$('finalistas').scrollIntoView();return}
     err.textContent='';busy=true;var s=$('send');s.disabled=true;s.textContent='Registrando…';var choice=sel;
     fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:choice,instagram:h,device:device,aceite:true})})
@@ -390,6 +393,15 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   if(prev&&byId[prev]){mine=prev}
   else if(configured){canVote=true;setStatus('Escolha um finalista e toque em <b>Continuar</b>. Vale 1 voto por @ do Instagram.')}
   else{canVote=true;setStatus('Escolha um finalista e toque em <b>Continuar</b>. Vale 1 voto por @ do Instagram.')}
+  function porEmail(prod,h){
+    var p=byId[prod];if(!p||!EMAIL_URL)return;
+    try{fetch(EMAIL_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Lukka Awards 2026 · novo participante @'+h,Instagram:'@'+h,Finalista:p.brand+' · '+p.name,Aparelho:device,Aceite:'sim',_template:'table',_captcha:'false'})})
+      .then(function(r){return r.json()}).then(function(d){if(d&&String(d.success)==='true')store('lukka-final-email','ok')}).catch(function(){})}catch(e){}
+  }
+  // Quem votou antes e ainda não foi enviado por e-mail: envia agora
+  var pend0=store('lukka-final-pendente');
+  if(!configured&&pend0&&store('lukka-final-email')!=='ok'){try{var pj=JSON.parse(pend0);porEmail(pj.product,pj.instagram)}catch(e){}}
   // Envia votos guardados no modo provisório assim que a planilha estiver conectada
   var pend=store('lukka-final-pendente');
   if(configured&&pend){try{fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:pend}).then(function(r){return r.json()}).then(function(d){if(d.ok||d.reason==='ja_votou'||d.reason==='insta_repetido')store('lukka-final-pendente','')}).catch(function(){})}catch(e){}}
