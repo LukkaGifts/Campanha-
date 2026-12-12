@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel da votação · Lukka Awards 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#191020;--mut:#6b6375;--line:#e3dfe8;--bg:#f4f3f6;--card:#fff;--acc:#191020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Carbona,Outfit,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:200px;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+button{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi b{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kpi span{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin:14px 0}
+.track{grid-column:1/-1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.tw{overflow-x:auto}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input{min-width:160px}
+.msg{color:#a3262e;margin-top:10px}.hint{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Painel da votação</h1>
+  <p class="sub">Lukka Awards 2026 · Finalistas. Só abre com a chave da equipe.</p>
+
+  <div class="card" id="login">
+    <form id="f"><input id="k" type="password" placeholder="Chave da equipe" autocomplete="current-password" required><button>Entrar</button></form>
+    <p class="msg" id="m"></p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card kpis">
+      <div class="kpi"><b id="t">0</b><span>votos</span></div>
+      <div class="kpi"><b id="u">0</b><span>@ diferentes</span></div>
+      <div class="kpi"><b id="ld">—</b><span>lider agora</span></div>
+    </div>
+    <div class="card"><strong>Contagem por finalista</strong><div id="rk"></div><p class="hint" id="upd"></p></div>
+    <div class="card">
+      <div class="bar"><strong style="flex:1">Participantes</strong><input id="q" placeholder="Buscar @"><button class="sec" id="csv">Baixar planilha (CSV)</button><button class="sec" id="out">Sair</button></div>
+      <div class="tw"><table><thead><tr><th>Data</th><th>@ Instagram</th><th>Finalista</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API_URL="COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+  var NOMES={"globo-bradesco":"Natal Bradesco · Globo Palácio Avenida","tote-plie":"Pliê · Tote bag Original Athletics","tote-stanley":"Stanley · Tote bag com lenço estampado","bolsa-movida":"Movida · Bolsa transparente com LED"};
+  var $=function(i){return document.getElementById(i)},data=null,timer=null;
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+  function fmt(iso){var d=new Date(iso);return isNaN(d)?esc(iso):d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  function load(key){
+    if(!/^https:\/\/script\.google\.com\//.test(API_URL)){$('m').textContent='A planilha ainda não foi conectada. Falta colar a URL do Apps Script.';return}
+    fetch(API_URL+'?lista=1&chave='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(d){
+      if(!d.counts){$('m').textContent='Chave incorreta.';ss('lk',null);return}
+      ss('lk',key);data=d;$('login').hidden=true;$('app').hidden=false;draw();
+      if(!timer)timer=setInterval(function(){load(key)},30000);
+    }).catch(function(){$('m').textContent='Não foi possível carregar agora. Tente de novo.'});
+  }
+  function draw(){
+    var c=data.counts||{},t=data.total||0,ps=data.participantes||[];
+    $('t').textContent=t;var u={};ps.forEach(function(p){u[p.instagram]=1});$('u').textContent=Object.keys(u).length;
+    var ids=Object.keys(NOMES).sort(function(a,b){return (c[b]||0)-(c[a]||0)}),max=Math.max(1,c[ids[0]]||0);
+    $('ld').textContent=t?NOMES[ids[0]].split(' · ')[0]:'—';
+    $('rk').innerHTML=ids.map(function(id){var n=c[id]||0,pct=t?Math.round(n*100/t):0;
+      return '<div class="row"><span>'+esc(NOMES[id])+'</span><span class="num">'+n+' · '+pct+'%</span><div class="track"><div class="fill" style="width:'+(n/max*100)+'%"></div></div></div>'}).join('');
+    $('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. Atualiza sozinho a cada 30 s.';
+    table();
+  }
+  function table(){
+    var q=$('q').value.trim().toLowerCase().replace(/^@/,''),ps=(data.participantes||[]).slice().reverse();
+    if(q)ps=ps.filter(function(p){return String(p.instagram).toLowerCase().indexOf(q)>=0});
+    $('tb').innerHTML=ps.length?ps.map(function(p){return '<tr><td>'+fmt(p.data)+'</td><td>'+esc(p.instagram)+'</td><td>'+esc(NOMES[p.produto]||p.produto)+'</td></tr>'}).join(''):'<tr><td colspan="3" class="hint">Nenhum participante ainda.</td></tr>';
+  }
+  $('f').addEventListener('submit',function(e){e.preventDefault();$('m').textContent='';load($('k').value)});
+  $('q').addEventListener('input',function(){if(data)table()});
+  $('out').addEventListener('click',function(){ss('lk',null);location.reload()});
+  $('csv').addEventListener('click',function(){
+    var rows=[['Data','Instagram','Finalista']].concat((data.participantes||[]).map(function(p){return [p.data,p.instagram,NOMES[p.produto]||p.produto]}));
+    var csv='﻿'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='participantes-lukka-awards.csv';a.click();
+  });
+  var saved=ss('lk');if(saved)load(saved);
+})();
+</script>
+</body>
+</html>

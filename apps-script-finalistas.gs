@@ -39,7 +39,17 @@ function json_(obj) {
 }
 
 function doGet(e) {
-  if (e && e.parameter && e.parameter.chave === CHAVE_EQUIPE) return json_(contagem_(aba_()));
+  if (e && e.parameter && e.parameter.chave === CHAVE_EQUIPE) {
+    var sh = aba_(), out = contagem_(sh);
+    if (e.parameter.lista) {
+      var last = sh.getLastRow();
+      var rows = last > 1 ? sh.getRange(2, 1, last - 1, 3).getValues() : [];
+      out.participantes = rows.map(function (r) {
+        return { data: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), produto: r[1], instagram: r[2] };
+      });
+    }
+    return json_(out);
+  }
   return json_({ ok: true });
 }
 
