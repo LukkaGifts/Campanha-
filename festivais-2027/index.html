@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Festivais 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, mas com cara de line-up de festival
+   IDEA um pôster de line-up: o ano inteiro como uma faixa de palco, cada festival um ponto
+   PICTURE linha do tempo dez/26 a nov/27 em escala real, com "hoje" e o próximo festival aceso
+   COLOUR ground #191020 roxo Lukka, ink #f3eff8, lilás #c9b6ff, superfície #241a30
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT título e contagem no topo, linha do tempo a toda largura, depois os 4 maiores e a agenda em grade */
+:root{color-scheme:dark;--bg:#191020;--ink:#f3eff8;--mut:#b3a9c2;--acc:#c9b6ff;--sur:#231a2f;--sur2:#2c2139;--line:#3a2e49}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Carbona,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.kick{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 12px}
+h1{font-size:clamp(34px,5.4vw,56px);max-width:15ch}
+.lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.next{background:var(--sur);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.next p{margin:0;color:var(--mut);font-size:14px}
+.next h3{font-size:24px;margin:4px 0 2px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cd div{background:var(--sur2);border-radius:12px;padding:10px 4px;text-align:center}
+.cd b{display:block;font:700 clamp(22px,3vw,30px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{border-top:1px solid var(--line);padding-top:10px}
+.stat b{font:700 clamp(26px,3.4vw,36px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stat span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.tl{margin-top:28px;background:var(--sur);border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px}
+.fig{position:relative;height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--sur);stroke-width:4px}
+.fig .lb{fill:var(--ink);font-weight:600}
+.tlh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tlh h2{font-size:20px}.tlh span{color:var(--mut);font-size:14px}
+.ticker{background:var(--acc);color:#191020;overflow:hidden;white-space:nowrap;font:600 15px "Space Grotesk",sans-serif;padding:10px 0}
+.ticker div{display:inline-block;animation:run 50s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+h2.sec{font-size:clamp(26px,3.4vw,34px);margin:0 0 18px}
+.big4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.b4{background:var(--sur2);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.b4 h3{font-size:22px;margin-top:8px}
+.b4 .loc{color:var(--mut);font-size:14px}
+.b4 .num{font-size:46px;color:var(--acc);margin-top:auto;padding-top:14px}
+.b4 small{color:var(--mut);font-size:13px}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.pill{background:var(--acc);color:#191020;border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.soft{background:var(--sur2);color:var(--acc);border:1px solid var(--line)}
+.pill.now{background:#fff;color:#191020}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--acc);color:#191020;border-color:var(--acc)}
+.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fc{background:var(--sur);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fc.past{opacity:.5}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fh h3{font-size:20px}
+.when{color:var(--mut);font-size:14px;margin-top:-4px}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+.lab{font-size:13px;color:var(--acc);font-weight:600;margin:4px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--sur2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.tags span.none{color:var(--mut)}
+.ag{font-size:14px;color:var(--mut);margin:0}
+.agencies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.agc{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:16px}
+.agc h3{font-size:17px;margin-bottom:6px}.agc p{margin:0;font-size:14px;color:var(--mut)}
+.alt{background:#140c1a}
+footer{color:var(--mut);font-size:13px}
+.empty{color:var(--mut)}
+@media(max-width:980px){.big4,.agencies{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.big4,.agencies{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fig{height:560px}}
+</style>
+</head>
+<body>
+
+<section class="band hero"><div class="in">
+  <p class="kick">Lukka · Time comercial</p>
+  <div class="top">
+    <div>
+      <h1>Festivais 2027: onde as marcas vão estar</h1>
+      <p class="lead">Os principais festivais de São Paulo, Rio e outros estados, com as marcas confirmadas e as agências que ativam nesses eventos.</p>
+    </div>
+    <div class="next" aria-live="polite">
+      <p id="nx-lab">Próximo festival</p>
+      <h3 id="nx-name">—</h3>
+      <p id="nx-when"></p>
+      <div class="cd"><div><b id="cd-d">0</b><span>dias</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>seg</span></div></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-total">0</b><span>festivais mapeados</span></div>
+    <div class="stat"><b id="st-date">0</b><span>ainda por vir com data</span></div>
+    <div class="stat"><b id="st-lolla">0</b><span>para o Lollapalooza</span></div>
+  </div>
+  <div class="tl">
+    <div class="tlh"><h2>O ano dos festivais</h2><span>Dez/26 a nov/27 · o ponto aceso é o próximo</span></div>
+    <div class="fig" id="fig"></div>
+  </div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band"><div class="in">
+  <p class="kick">Prioridades</p>
+  <h2 class="sec">Os quatro maiores, com marcas já confirmadas</h2>
+  <div class="big4" id="big4"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <p class="kick">Agenda completa</p>
+  <h2 class="sec">Todos os festivais, por data</h2>
+  <div class="chips" role="group" aria-label="Filtrar por região">
+    <button id="f-all" data-r="all" aria-pressed="true">Todos</button>
+    <button id="f-sp" data-r="sp" aria-pressed="false">São Paulo</button>
+    <button id="f-rj" data-r="rj" aria-pressed="false">Rio de Janeiro</button>
+    <button id="f-out" data-r="out" aria-pressed="false">Outros estados</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <p class="kick">Quem procurar</p>
+  <h2 class="sec">Agências que ativam marcas em festivais</h2>
+  <p class="lead" style="margin:-6px 0 18px">Quase nenhum festival divulgou as agências de 2027. Estas atuaram nas edições anteriores e são boas portas de entrada.</p>
+  <div class="agencies" id="agencies"></div>
+</div></section>
+
+<footer class="band"><div class="in">Contagem atualizada automaticamente pela data de hoje. "Ref." indica dados da edição anterior. Fontes: Meio &amp; Mensagem, Propmark, ABC da Comunicação e sites dos festivais.</div></footer>
+
+<script>
+{
+const F=[
+ {n:"Festival de Verão Rio",s:"2026-12-30",e:"2027-01-03",d:"30/12 a 03/01",l:"Museu do Amanhã, RJ",r:"rj",b:[],ag:"Não divulgadas. 5 festas, com Alok, Ivete e Mochakk."},
+ {n:"CasaBloco",s:"2027-01-14",e:"2027-01-16",d:"14 a 16/01",l:"Jockey Club, RJ",r:"rj",b:[],ag:"Não divulgadas. Esquenta de Carnaval."},
+ {n:"Festival de Verão Salvador",s:"2027-01-23",e:"2027-01-24",d:"23 e 24/01",l:"Arena Festival, Salvador/BA",r:"out",b:["TIM","Amstel"],ag:"Salvador Produções, Bahia Eventos, MC Connections, Leve Criações"},
+ {n:"Planeta Atlântida",s:"2027-01-29",e:"2027-01-30",d:"29 e 30/01",l:"SABA, Xangri-Lá/RS",r:"out",b:["Renner","Banrisul","Coca-Cola","PUCRS","Budweiser"],ag:"Grupo RBS + DC Set Group (realização); MoreBass Intent (Coca-Cola FEMSA)",top:1},
+ {n:"Lollapalooza Brasil",s:"2027-03-19",e:"2027-03-21",d:"19 a 21/03",l:"Interlagos, SP",r:"sp",b:["Bradesco","Budweiser","Flying Fish","Fiat","Sadia","Vivo","Coca-Cola","Johnnie Walker","McDonald's","Airbnb","Hellmann's","Casal Garcia","Tic Tac","ViaMobilidade","Tinder"],ag:"Ref. 2026: Score Agency, Sherpa42, Altermark, VOE/4ZERO4, DRUM, PROS, Grupo Dreamers/Rockers",top:1},
+ {n:"Bangers Open Air",s:"2027-04-24",e:"2027-04-25",d:"24 e 25/04",l:"Memorial da América Latina, SP",r:"sp",b:[],ag:"Não divulgadas. Rock e metal."},
+ {n:"Tomorrowland Brasil",s:"2027-04-30",e:"2027-05-02",d:"30/04 a 02/05",l:"Parque Maeda, Itu/SP",r:"sp",b:["Budweiser","Bybit","Beats","Absolut","Red Bull","Old Spice","Pague Menos","MSD","Lotus Biscoff"],ag:"Wearene.world + DCSet (realização)",top:1},
+ {n:"Planeta Brasil",s:"2027-05-15",e:"2027-05-16",d:"15 e 16/05",l:"Belo Horizonte/MG",r:"out",b:[],bn:"Em negociação",ag:"Groove Live (produção)"},
+ {n:"Mondial de la Bière",s:"2027-05-28",e:"2027-05-30",d:"28 a 30/05 (+ 29 a 31/10)",l:"Píer Mauá, RJ",r:"rj",b:[],ag:"Não divulgadas. Festival cervejeiro."},
+ {n:"João Rock",s:"2027-07-31",e:"2027-07-31",d:"31/07",l:"Ribeirão Preto/SP",r:"sp",b:[],ag:"Não divulgadas. Música nacional."},
+ {n:"The Town",s:"2027-09-04",e:"2027-09-12",d:"4 a 12/09",l:"Interlagos, SP",r:"sp",b:["Eisenbahn","Porto","Vivo","Seara","Mercado Pago"],ag:"Ref. 2025: ATENAS.ag, NOW/A-Lab (Dreamers), Rockers, Spark, Droga5 SP",top:1},
+ {n:"AFROPUNK Brasil",s:"2027-11-06",e:"2027-11-07",d:"6 e 7/11",l:"Salvador/BA",r:"out",b:["Heineken","Gol","Coca-Cola","White Horse","Red Bull","Cielo","Avon"],bl:"Marcas (ref. 2026)",ag:"IDW Company (realização)"},
+ {n:"Todo Mundo no Rio",s:null,d:"Data a confirmar",l:"Copacabana, RJ",r:"rj",b:[],ag:"Bonus Track + Prefeitura do Rio/Riotur"},
+ {n:"Rock the Mountain",s:null,d:"Data a confirmar",l:"Itaipava, Petrópolis/RJ",r:"rj",b:["Redley (ref. 2025)"],ag:"Não divulgadas. 20+ patrocinadores em 2025."}
+];
+const AG=[["Score Agency","Ativação 360° da Fiat no Lollapalooza 2026"],["Sherpa42","Johnnie Walker no Lollapalooza 2026"],["VOE (Grupo 4ZERO4)","Lolla Lounge by Vivo e Neve no Lollapalooza 2026"],["ATENAS.ag","19 ativações no The Town 2025 e marcas no Rock in Rio 2026"],["Grupo Dreamers (Rockers, NOW, A-Lab)","Comunicação do Lolla e do The Town; dados e conteúdo para marcas"],["MoreBass Intent","Ativações da Coca-Cola FEMSA no Planeta Atlântida"],["PROS e DRUM","Estratégia da Neve no Lollapalooza 2026"],["Spark","Ações com creators no The Town 2025"],["Altermark","OOH do Bradesco no Lollapalooza 2026"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const day=iso=>{const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+function today(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function daysTo(f){if(!f.s)return null;return Math.round((day(f.s)-today())/DAY)}
+function isPast(f){return f.e&&day(f.e)<today()}
+function isLive(f){return f.s&&day(f.s)<=today()&&!isPast(f)}
+function badge(f){
+  if(!f.s)return '<span class="pill soft">Data a confirmar</span>';
+  if(isPast(f))return '<span class="pill soft">Encerrado</span>';
+  if(isLive(f))return '<span class="pill now">Acontecendo agora</span>';
+  const n=daysTo(f);return '<span class="pill'+(n<=20?' now':'')+'">'+(n===1?'Falta 1 dia':'Faltam '+n+' dias')+'</span>';
+}
+function prog(f){if(!f.s)return 0;const n=daysTo(f);return Math.max(4,Math.min(100,100-n/365*100))}
+function brands(f){
+  if(f.bn)return '<span class="none">'+esc(f.bn)+'</span>';
+  if(!f.b.length)return '<span class="none">Ainda não divulgadas</span>';
+  return f.b.map(x=>'<span>'+esc(x)+'</span>').join('');
+}
+const upcoming=()=>F.filter(f=>f.s&&!isPast(f));
+function next(){return upcoming().sort((a,b)=>day(a.s)-day(b.s))[0]}
+
+$('st-total').textContent=F.length;
+$('st-date').textContent=upcoming().length;
+const lol=F.find(f=>f.n.startsWith('Lolla'));const ld=daysTo(lol);
+$('st-lolla').textContent=ld>0?ld+(ld===1?' dia':' dias'):(isLive(lol)?'Agora':'Encerrado');
+
+const nx=next();
+if(nx){$('nx-name').textContent=nx.n;$('nx-when').textContent=nx.d+' · '+nx.l;if(isLive(nx))$('nx-lab').textContent='Acontecendo agora'}
+function tickCd(){
+  if(!nx)return;const diff=Math.max(0,day(nx.s)-new Date());
+  const d=Math.floor(diff/DAY),h=Math.floor(diff%DAY/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+  $('cd-d').textContent=d;$('cd-h').textContent=h;$('cd-m').textContent=m;$('cd-s').textContent=s;
+}
+tickCd();setInterval(tickCd,1000);
+
+const names=F.map(f=>'<span>'+esc(f.n)+' ✦</span>').join('');
+$('tick').innerHTML=names+names;
+
+$('big4').innerHTML=F.filter(f=>f.top).map(f=>'<article class="b4"><div class="row1"><span>'+esc(f.d)+'</span>'+badge(f)+'</div><h3>'+esc(f.n)+'</h3><span class="loc">'+esc(f.l)+'</span><span class="num">'+f.b.length+'</span><small>marcas confirmadas</small></article>').join('');
+
+let region='all';
+function drawGrid(){
+  const list=F.filter(f=>region==='all'||f.r===region);
+  $('grid').innerHTML=list.length?list.map(f=>'<article class="fc'+(isPast(f)?' past':'')+'"><div class="fh"><h3>'+esc(f.n)+'</h3>'+badge(f)+'</div><div class="when">'+esc(f.d)+' · '+esc(f.l)+'</div><div class="prog"><i style="width:'+prog(f)+'%"></i></div><div><p class="lab">'+esc(f.bl||'Marcas 2027')+'</p><div class="tags">'+brands(f)+'</div></div><div><p class="lab">Realização e agências</p><p class="ag">'+esc(f.ag)+'</p></div></article>').join(''):'<p class="empty">Nenhum festival nessa região.</p>';
+}
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{region=b.dataset.r;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawGrid()}));
+drawGrid();
+
+$('agencies').innerHTML=AG.map(a=>'<article class="agc"><h3>'+esc(a[0])+'</h3><p>'+esc(a[1])+'</p></article>').join('');
+
+const fig=$('fig');
+const T0=new Date(2026,11,1),T1=new Date(2027,11,1);
+const MES=['dez','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,L=10,R=W-10,Y=H/2,narrow=W<560;
+  if(narrow)return drawV(W,H);
+  const x=d=>L+(d-T0)/(T1-T0)*(R-L);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Linha do tempo dos festivais de dezembro de 2026 a novembro de 2027">';
+  s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y+'" y2="'+Y+'" stroke="var(--line)" stroke-width="2"/>';
+  MES.forEach((m,i)=>{const d=new Date(2026,11+i,1),xx=x(d);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(Y-5)+'" y2="'+(Y+5)+'" stroke="var(--line)"/>';if(!narrow||i%2===0)s+='<text x="'+(xx+4)+'" y="'+(Y+22)+'">'+m+'</text>'});
+  const t=today();if(t>=T0&&t<=T1){const tx=x(t);s+='<line x1="'+tx+'" x2="'+tx+'" y1="'+(Y-40)+'" y2="'+(Y+40)+'" stroke="var(--acc)" stroke-dasharray="3 3"/><text class="lb" x="'+(tx+5)+'" y="'+(Y+44)+'" style="fill:var(--acc)">hoje</text>'}
+  const dated=F.filter(f=>f.s).sort((a,b)=>day(a.s)-day(b.s));
+  dated.forEach((f,i)=>{
+    const x1=x(day(f.s)),x2=Math.max(x1+8,x(day(f.e)));const up=i%2===0;const lv=up?Y-34-(i%4===0?0:34):Y+66+(i%4===1?0:34);
+    const on=f===nx,past=isPast(f),c=on?'var(--acc)':(past?'var(--line)':'var(--ink)');
+    s+='<rect x="'+x1+'" y="'+(Y-6)+'" width="'+(x2-x1)+'" height="12" rx="6" fill="'+c+'"'+(on?'':' opacity=".85"')+'/>';
+    s+='<line x1="'+x1+'" x2="'+x1+'" y1="'+(up?lv+4:Y+8)+'" y2="'+(up?Y-8:lv-14)+'" stroke="'+c+'" opacity=".5"/>';
+    const short=narrow?f.n.replace('Festival de Verão','Verão').replace(' Brasil','').replace('Mondial de la Bière','Mondial').replace('Bangers Open Air','Bangers'):f.n;
+    const anchor=x1>W*0.82?'end':'start';
+    s+='<text class="lb" text-anchor="'+anchor+'" x="'+(anchor==='end'?x1+6:x1-2)+'" y="'+lv+'"'+(on?' style="fill:var(--acc)"':'')+(past?' opacity=".5"':'')+'>'+esc(short)+'</text>';
+  });
+  fig.innerHTML=s+'</svg>';
+}
+function drawV(W,H){
+  const T=12,B=H-12,X=52,y=d=>T+(d-T0)/(T1-T0)*(B-T);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Linha do tempo dos festivais de dezembro de 2026 a novembro de 2027">';
+  s+='<line x1="'+X+'" x2="'+X+'" y1="'+T+'" y2="'+B+'" stroke="var(--line)" stroke-width="2"/>';
+  MES.forEach((m,i)=>{const yy=y(new Date(2026,11+i,1));s+='<line x1="'+(X-5)+'" x2="'+(X+5)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="4" y="'+(yy+4)+'">'+m+'</text>'});
+  const t=today();if(t>=T0&&t<=T1){const ty=y(t);s+='<line x1="'+(X-14)+'" x2="'+(W-4)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-dasharray="3 3" opacity=".6"/>'}
+  let last=-99;
+  F.filter(f=>f.s).sort((a,b)=>day(a.s)-day(b.s)).forEach(f=>{
+    const y1=y(day(f.s)),y2=Math.max(y1+8,y(day(f.e)));const on=f===nx,past=isPast(f),c=on?'var(--acc)':(past?'var(--line)':'var(--ink)');
+    const ly=Math.max(y1+4,last+19);last=ly;
+    s+='<rect x="'+(X-6)+'" y="'+y1+'" width="12" height="'+(y2-y1)+'" rx="6" fill="'+c+'"/>';
+    s+='<line x1="'+(X+8)+'" x2="'+(X+26)+'" y1="'+(y1+4)+'" y2="'+(ly-4)+'" stroke="'+c+'" opacity=".5"/>';
+    s+='<text class="lb" x="'+(X+30)+'" y="'+ly+'"'+(on?' style="fill:var(--acc)"':'')+'>'+esc(f.n)+(W>=460?' · '+esc(f.d.split(' (')[0]):'')+'</text>';
+  });
+  fig.innerHTML=s+'</svg>';
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>
