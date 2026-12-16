@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <script>
 (function(){
   var API_URL="COLE_AQUI_A_URL_DO_APPS_SCRIPT";
-  var NOMES={"globo-bradesco":"Natal Bradesco · Globo Palácio Avenida","tote-plie":"Pliê · Tote bag Original Athletics","tote-stanley":"Stanley · Tote bag com lenço estampado","bolsa-movida":"Movida · Bolsa transparente com LED"};
+  var NOMES={"globo-bradesco":"Natal Bradesco · Globo Palácio Avenida","tote-plie":"Pliê · Tote bag Original Athletics","bolsa-movida":"Movida · Bolsa transparente com LED"};
   var $=function(i){return document.getElementById(i)},data=null,timer=null;
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}

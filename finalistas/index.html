@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lukka Awards 2026 · Finalistas</title>
-<meta name="description" content="Conheça os 4 finalistas do Lukka Awards 2026 e comente no post oficial: o melhor comentário ganha brindes Lukka.">
+<meta name="description" content="Conheça os 3 finalistas do Lukka Awards 2026 e comente no post oficial: o melhor comentário ganha brindes Lukka.">
 <meta property="og:title" content="Lukka Awards 2026 · Os finalistas">
-<meta property="og:description" content="Quatro projetos desenvolvidos pela Lukka para grandes marcas. Comente no post oficial e concorra a brindes.">
-<meta property="og:image" content="https://lukkagifts.github.io/Campanha-/img/og-finalistas-4.jpg?v=2">
+<meta property="og:description" content="Três projetos desenvolvidos pela Lukka para grandes marcas. Comente no post oficial e concorra a brindes.">
+<meta property="og:image" content="https://lukkagifts.github.io/Campanha-/img/og-finalistas-3.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -63,6 +63,14 @@ h1 em,h2 em{font-style:normal;color:var(--purple)}
 .prize p{margin:0;max-width:44ch}
 .handles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.handles a{font-size:14px;font-weight:600;text-decoration:none;color:#191020;background:#fff;border:1px solid #191020;border-radius:999px;padding:7px 14px}.handles a:hover{background:#191020;color:#fff}.handles.dark a{border-color:#fff}
 .prize.brand p{color:var(--body)}
+
+/* Vídeo */
+.vid{display:grid;gap:28px;align-items:center;margin-bottom:64px}
+@media (min-width:860px){.vid{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(36px,5vw,72px)}}
+.vbox{border-radius:28px;overflow:hidden;background:#191020;aspect-ratio:9/16;max-width:380px;width:100%;justify-self:center}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vtx p:not(.eye){color:var(--body);max-width:44ch;margin:16px 0 0;font-size:clamp(16px,1.4vw,18px)}
+.vtx .cta{margin-top:26px}
 
 /* Como participar */
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
@@ -183,11 +191,21 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   <section class="wrap hero">
     <div>
       <p class="eye">Lukka Awards 2026 · Finalistas</p>
-      <h1>Quatro projetos. <em>Um comentário seu.</em></h1>
+      <h1>Três projetos. <em>Um comentário seu.</em></h1>
     </div>
     <div>
-      <p class="lead">Nosso time escolheu os quatro desenvolvimentos mais especiais do ano. Conheça os finalistas e conte no post oficial da campanha qual é o seu favorito e por quê. O melhor comentário ganha brindes Lukka.</p>
+      <p class="lead">Nosso time escolheu os três desenvolvimentos mais especiais do ano. Conheça os finalistas e conte no post oficial da campanha qual é o seu favorito e por quê. O melhor comentário ganha brindes Lukka.</p>
       <a class="cta" id="cta-post" href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">Comentar no post oficial</a>
+    </div>
+  </section>
+
+  <section class="wrap vid" id="video" aria-label="Vídeo oficial">
+    <div class="vbox"><video controls playsinline preload="metadata" poster="../video/lukka-awards-final-poster.jpg"><source src="../video/lukka-awards-final.mp4" type="video/mp4">Seu navegador não reproduz vídeos.</video></div>
+    <div class="vtx">
+      <p class="eye">Vídeo oficial</p>
+      <h2>Chegou a grande final do <em>Lukka Awards</em></h2>
+      <p>A cúpula do Bradesco que acende, a tote bag da Pliê e a shoulder bag da Movida que pisca no escuro. Assista, escolha o seu favorito e comente no Instagram.</p>
+      <a class="cta" id="cta-video" href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">Comentar no Instagram</a>
     </div>
   </section>
 
@@ -208,7 +226,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
   <section class="wrap">
     <div class="sec-h"><div><p class="eye">Como participar</p><h2>Três passos</h2></div></div>
     <ol class="steps">
-      <li><b>Conheça os finalistas</b><span>Veja os 4 projetos logo abaixo e escolha o seu favorito.</span></li>
+      <li><b>Conheça os finalistas</b><span>Veja os 3 projetos logo abaixo e escolha o seu favorito.</span></li>
       <li><b>Siga os 3 perfis</b><span>Seguir todos os perfis é obrigatório para concorrer aos brindes.</span><div class="handles"><a href="https://www.instagram.com/karenbrandessusyn/" target="_blank" rel="noopener">@karenbrandessusyn</a><a href="https://www.instagram.com/lummacandi/" target="_blank" rel="noopener">@lummacandi</a><a href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener">@lukka_brindes</a></div></li>
       <li><b>Comente no post oficial</b><span>Diga qual é o seu favorito e por quê. O melhor comentário ganha.</span><div class="handles"><a href="https://www.instagram.com/lukka_brindes/" target="_blank" rel="noopener" class="post-link">Ir para o post oficial →</a></div></li>
     </ol>
@@ -248,12 +266,11 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
 (function(){
   // Link do post oficial da campanha no Instagram (troque quando o post for publicado)
   var POST_URL = "https://www.instagram.com/lukka_brindes/";
-  document.querySelectorAll('#cta-post,.post-link').forEach(function(a){a.href=POST_URL});
+  document.querySelectorAll('#cta-post,#cta-video,.post-link').forEach(function(a){a.href=POST_URL});
   var P=[
     {brand:"Natal Bradesco",name:"Globo Palácio Avenida",desc:"O Palácio iluminado dentro de uma redoma, com placa personalizada.",img:"../img/globo-bradesco-final.jpg",bg:"#d7cccb"},
     {brand:"Pliê",name:"Tote bag Original Athletics",desc:"Tote bag com a assinatura Original Athletics, feita para carregar a marca no dia a dia.",img:"../img/plie-final.jpg",bg:"#c8c8bc"},
-    {brand:"Stanley",name:"Tote bag com lenço estampado",desc:"Tote bag com estampa floral exclusiva e lenço combinando: um kit que vira acessório do dia a dia.",img:"../img/stanley-final.jpg",bg:"#d9d6d0"},
-    {brand:"Movida",name:"Bolsa transparente com LED",desc:"Uma bolsa transparente que acende: brinde que chama atenção por onde passa.",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0",z:1.05}
+    {brand:"Movida",name:"Bolsa transparente com LED",desc:"Uma shoulder bag transparente que pisca no escuro: brinde que chama atenção por onde passa.",img:"../img/bolsa-movida.jpg",bg:"#f0f0f0",z:1.05}
   ];
   var grid=document.getElementById('grid');
   document.documentElement.classList.add('js');
